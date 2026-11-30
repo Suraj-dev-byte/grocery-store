@@ -8,50 +8,73 @@ A modern and responsive grocery shopping website built using **HTML, Tailwind CS
 
 ## ✨ Features
 
+### 🛍️ Product Browsing
+
 - 📱 Fully responsive design
 - 🎨 Modern grocery store UI
 - 🛍️ Dynamic product sections
-- 📦 Product data integration
+- 📦 Product data integration using API
 - 🎠 Product carousel
 - 📄 Dynamic product details page
 - ⚡ Loading and error states
 - 🔄 Retry handling for failed data loading
-- 🛒 Add to Cart
-- 💾 LocalStorage cart persistence
-- 🔍 Product search
+- 🔗 Product detail navigation
+
+### 🔍 Search, Filtering and Sorting
+
+- 🔍 Product search functionality
 - 🎯 Product filtering based on search query
 - 🏷️ Category-based product filtering
 - 🧾 Dedicated search results page
-- 🛍️ Cart management
+- 💰 Price Low to High sorting
+- 💰 Price High to Low sorting
+- ⭐ Rating-based sorting
+- 🔤 A–Z alphabetical product sorting
+- 🔄 Search, filtering and sorting synchronization
+- 🚫 Duplicate product rendering prevention
+- 🕒 Recently viewed products
+
+### 🛒 Cart Management
+
+- 🛒 Add to Cart
+- 💾 LocalStorage cart persistence
 - ➕➖ Cart quantity controls
 - 🗑️ Remove items from cart
 - 💰 Cart total and savings calculation
+- 🚫 Duplicate cart-item prevention
+- 🔄 Cart count synchronization across pages
+- 🛒 Add to Cart from product details page
+- ➕➖ Product quantity controls on product details page
+- ⚠️ Maximum quantity limit handling
+- 🛍️ Empty cart state
+- 🧹 Cart clearing after successful order placement
+
+### ❤️ Wishlist
+
+- ❤️ Add and remove products from wishlist
+- 💾 Wishlist persistence using LocalStorage
+- ❤️ Persistent wishlist heart state across page reloads
+- 🔄 Wishlist heart synchronization on browser back navigation
+- 🚫 Empty wishlist state
+
+### 📦 Order Management
+
 - 📦 Order placement
 - ✅ Order confirmation
 - 🆔 Unique order ID generation
 - 💾 Multiple orders saved in LocalStorage
-- 📋 Order history and multiple orders listing
+- 📋 Order history with multiple orders listing
 - 🔗 Order-specific details page using URL query parameters
 - 🛍️ Display products belonging to the selected order
 - 🔢 Order-specific product quantities
 - 💵 Order total price calculation
 - 📅 Order placement date and time
 - 🕒 Date formatting for order history and details
-- 🚫 Duplicate cart-item prevention
-- 🔗 Product detail navigation
-- 🛒 Add to Cart from the product details page
-- ➕➖ Product quantity controls on the product details page
-- ⚠️ Maximum quantity limit handling
-- 🛒 Empty cart state
-- 🧹 Cart clearing after successful order placement
-- 🔄 Cart count synchronization across pages
-- ❤️ Wishlist functionality
-- 💾 Wishlist persistence using LocalStorage
-- ❤️ Persistent wishlist heart state across page reloads
-- 🔄 Wishlist heart synchronization on browser back navigation
-- 🗑️ Remove products from wishlist
-- 🚫 Empty wishlist state
-- 🕒 Delivery progress simulation with a time-based progress indicator
+
+### 🚚 Delivery Progress
+
+- 🕒 Time-based delivery progress simulation
+- 📊 Dynamic delivery progress indicator
 - ✅ Automatic delivery status update when the timer completes
 
 ## 🧰 Tech Stack
@@ -65,45 +88,44 @@ A modern and responsive grocery shopping website built using **HTML, Tailwind CS
 
 ## 📊 Current Progress
 
-- 🟢 Responsive UI completed
-- 🟢 Product data integration completed
-- 🟢 Dynamic product sections completed
-- 🟢 Product carousel completed
-- 🟢 Product details page completed
-- 🟢 Add to Cart completed
-- 🟢 LocalStorage cart persistence completed
-- 🟢 Search functionality completed
-- 🟢 Dedicated search results page completed
-- 🟢 Category filtering completed
-- 🟢 Cart management completed
-- 🟢 Cart quantity controls implemented
-- 🟢 Remove cart items implemented
-- 🟢 Cart total and savings calculation implemented
-- 🟢 Order placement flow implemented
-- 🟢 Order confirmation implemented
-- 🟢 Unique order ID generation implemented
-- 🟢 Orders saved to LocalStorage
-- 🟢 Multiple orders management implemented
-- 🟢 Order-specific details page completed
-- 🟢 URL query parameter handling for order selection completed
-- 🟢 Selected order products and quantities displayed
-- 🟢 Order-specific product quantities displayed
-- 🟢 Order total price calculation implemented
-- 🟢 Order placement date and time implemented
-- 🟢 Order date formatting completed
-- 🟢 Product details page cart functionality completed
-- 🟢 Maximum quantity limit handling implemented
-- 🟢 Empty cart state completed
-- 🟢 Cart clearing after successful order placement implemented
-- 🟢 Cart count synchronization completed
-- 🟢 Wishlist functionality completed
-- 🟢 Wishlist LocalStorage persistence completed
-- 🟢 Wishlist remove functionality completed
-- 🟢 Empty wishlist state completed
-- 🟢 Wishlist heart synchronization across browser navigation completed
-- 🟢 Delivery progress simulation implemented
-- 🟢 Netlify deployment completed
-- 🟡 Additional e-commerce improvements and bug fixes in progress
+### 🟢 Completed
+
+- Responsive UI and Netlify deployment
+- Product data integration and dynamic product sections
+- Product carousel and product details page
+- Loading, error and retry handling
+- Search functionality and dedicated search results page
+- Category-based product filtering
+- Price Low to High and Price High to Low sorting
+- Rating-based product sorting
+- A–Z alphabetical product sorting
+- Search, filtering and sorting synchronization
+- Duplicate rendering issue fixes
+- Recently viewed products
+- Cart management and LocalStorage persistence
+- Cart quantity controls and remove functionality
+- Cart total and savings calculation
+- Order placement and confirmation flow
+- Unique order ID generation
+- Multiple orders management using LocalStorage
+- Order history and order-specific details page
+- URL query parameter handling for order selection
+- Order-specific products and quantities
+- Order total price calculation
+- Order placement date and time
+- Order date formatting
+- Product details page cart functionality
+- Maximum quantity limit handling
+- Empty cart state
+- Cart clearing after successful order placement
+- Cart count synchronization across pages
+- Wishlist functionality and LocalStorage persistence
+- Wishlist add, remove and empty states
+- Wishlist heart synchronization across browser navigation
+- Delivery progress simulation and automatic delivery status update
+- Search, filtering and sorting integration testing (30 QA scenarios passed)
+
+### 🟡 Remaining Improvements
 
 ## 🚀 Next Steps
 
@@ -112,9 +134,7 @@ A modern and responsive grocery shopping website built using **HTML, Tailwind CS
 - [ ] Price filtering
 - [ ] Rating filtering
 - [ ] Discount filtering
-- [ ] Product sorting
 - [ ] Clear filters functionality
-- [ ] Recently viewed products
 - [ ] Related products
 - [ ] Stock management
 
@@ -139,7 +159,7 @@ A modern and responsive grocery shopping website built using **HTML, Tailwind CS
 - [ ] Total items calculation across all orders
 - [ ] Total spending calculation across all orders
 
-### 🐛 Bug Fixes
+### 🐛 Bug Fixes and Verification
 
 - [ ] Fix cart total calculation when increasing product quantity
 - [ ] Verify cart subtotal and grand total calculations
@@ -155,6 +175,8 @@ A modern and responsive grocery shopping website built using **HTML, Tailwind CS
 
 🚧 **Currently in Development**
 
-OwnMart is an ongoing frontend e-commerce project. Core shopping functionality, product browsing, search, category filtering, cart management, product details, wishlist, order placement, persistent order storage, order history, order-specific details, order date formatting, and delivery progress simulation have been implemented.
+OwnMart is an ongoing frontend e-commerce project built using HTML, Tailwind CSS, and JavaScript.
 
-Further improvements will focus on product discovery, pricing logic, delivery tracking, order management, bug fixes, responsive testing, and code quality.
+Core functionality including product browsing, search, category filtering, product sorting, cart management, wishlist, recently viewed products, order placement, order history, order-specific details, LocalStorage persistence, and delivery progress simulation has been implemented.
+
+The next phase focuses on advanced product filtering, pricing and delivery logic, order management improvements, bug fixes, responsive testing, and code quality.

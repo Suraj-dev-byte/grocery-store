@@ -12,7 +12,6 @@ let recentView = JSON.parse(localStorage.getItem("storeRecentView")) || [];
 const sortingInput = document.querySelectorAll(".sortingDiv input");
 const sortingResetBtn = document.querySelector(".sortReset");
 
-
 function headingAnimation() {
   const mainHeading = document.querySelector(".heading");
   let wordList = ["Fresh Groceries,"];
@@ -43,16 +42,15 @@ function headingAnimation() {
 }
 headingAnimation();
 
-
 let fetchData = [];
 let searchData = [];
 let recentValue = [];
-let storeFiltering = []
-let sortData = []
+let storeFiltering = [];
+let sortData = [];
 
 const isSortingActive = Array.from(sortingInput).some((el) => {
-  return el.checked
-})
+  return el.checked;
+});
 
 async function apiCall() {
   loadingScreen.classList.remove("hidden");
@@ -66,13 +64,10 @@ async function apiCall() {
     const data = await response.json();
 
     fetchData = data.data.products;
-    const elements = fetchData.slice(0, 12)
+    const elements = fetchData.slice(0, 12);
     // filtering logic -
     filterContainer.forEach((el) => {
-
       el.addEventListener("change", () => {
-
-
         cardContainer.innerHTML = "";
 
         const values = Array.from(filterContainer)
@@ -81,27 +76,21 @@ async function apiCall() {
           .map((input) => input.value.toLowerCase());
 
         const filtering = fetchData.filter((fl) => {
-
           return (
             values.length === 0 ||
             values.some((value) => fl.name.toLowerCase().includes(value))
-
           );
         });
 
-        storeFiltering = filtering
+        storeFiltering = filtering;
         if (!isSortingActive) {
-          sortData = storeFiltering
+          sortData = storeFiltering;
           filtering.forEach((product) => {
             cards(product);
           });
         } else {
-          sortingLogicfn(filtering)
-
+          sortingLogicfn(filtering);
         }
-
-
-
       });
     });
 
@@ -112,8 +101,6 @@ async function apiCall() {
     getRecentProducts.forEach((el) => {
       recentsCards(el);
     });
-
-
 
     // Search Filter logic -
     inputValue.addEventListener("input", () => {
@@ -132,20 +119,18 @@ async function apiCall() {
                 `;
       }
 
-      storeFiltering = searchFilter
+      storeFiltering = searchFilter;
       if (!isSortingActive) {
-        sortData = storeFiltering
+        sortData = storeFiltering;
         searchFilter.forEach((el) => {
           cards(el);
         });
       } else {
-        sortingLogicfn(searchFilter)
+        sortingLogicfn(searchFilter);
       }
-
-
     });
 
-    sortingLogicfn(fetchData)
+    sortingLogicfn(fetchData);
     formEvent.addEventListener("submit", (e) => {
       e.preventDefault();
       const inputVal = inputValue.value.trim();
@@ -157,13 +142,11 @@ async function apiCall() {
     elements.forEach((el) => {
       cards(el);
       cardTwo(el);
-
     });
     hideLoading();
 
     wishlistCart();
     recentviewStore();
-
   } catch (error) {
     setTimeout(() => {
       hideLoading();
@@ -175,64 +158,64 @@ async function apiCall() {
 
 apiCall();
 
-
-
-
-
 function sortingLogicfn(SortVal) {
-
-  sortData = SortVal
+  sortData = SortVal;
   const priceAsc = [...SortVal].sort((a, b) => a.mrp - b.mrp);
   const priceDsc = [...SortVal].sort((a, b) => b.mrp - a.mrp);
-
-
-
-
+  const sortRating = [...SortVal].sort((a, b) => b.rating - a.rating);
+  const AtoZSorting = [...SortVal].sort((a, b) =>
+    a.name.localeCompare(b.name, undefined, { numeric: true }),
+  );
 
   sortingInput.forEach((e) => {
-
+    console.log(e.value);
     if (e.checked) {
-      cardContainer.innerHTML = ""
-      if (e.value === "rating" || e.value === "newest") return;
-      if (e.value === "price-asc") {
-
+      cardContainer.innerHTML = "";
+      if (e.value === "rating") {
+        sortRating.forEach((el) => {
+          cards(el);
+        });
+      } else if (e.value === "price-asc") {
         return priceAsc.forEach((el) => {
           cards(el);
         });
       } else if (e.value === "price-desc") {
-        cardContainer.innerHTML = ""
         return priceDsc.forEach((el) => {
           cards(el);
         });
+      } else if (e.value === 'AtoZ') {
+        return AtoZSorting.forEach((el) => {
+          cards(el)
+        })
       }
     }
-
-  })
-
+  });
 }
 
-sortingInput.forEach((e) => {
-
-  e.addEventListener('click', () => {
-
-    if (e.value === "rating" || e.value === "newest") return;
-    cardContainer.innerHTML = ""
-    sortingLogicfn(sortData)
-  })
-})
 
 // sorting Reset button logic -
-sortingResetBtn.addEventListener("click", () => {
 
-  cardContainer.innerHTML = ""
+sortingInput.forEach((e) => {
+  e.addEventListener("click", () => {
+    cardContainer.innerHTML = "";
+    sortingLogicfn(sortData);
+  });
+});
+
+
+sortingResetBtn.addEventListener("click", () => {
+  cardContainer.innerHTML = "";
   sortingInput.forEach((el) => {
     el.checked = false;
   });
   sortData.forEach((el) => {
-    cards(el)
-  })
+    cards(el);
+  });
 });
+
+
 // sortingLogicfn()
+
 function hideLoading() {
   loadingScreen.classList.add("hidden");
   secondBody.classList.remove("hidden");
@@ -261,6 +244,7 @@ function cards(val) {
   imageAnddeliveryDiv.dataset.id = val.id;
   const deliverySpan = document.createElement("span");
   deliverySpan.classList.add("delivery-badge");
+  deliverySpan.textContent = `${Math.floor(val.rating)}⭐`;
   const img = document.createElement("img");
   img.classList.add("product-image");
   img.src = val.images;
@@ -301,7 +285,6 @@ function cards(val) {
 
   recentviewStore();
   addTwoCart(button);
-
 }
 
 function recentviewStore() {
