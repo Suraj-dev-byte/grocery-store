@@ -7,6 +7,10 @@ const emptyPage = document.querySelector(".emptyPage");
 const completedOrders = document.querySelector(".completedOrders");
 const spentThisMonths = document.querySelector(".spentThisMonth");
 
+// getOrders.forEach((el) => {
+//   console.log(el.cardData);
+// })
+
 async function api() {
   if (getOrders.length === null) {
     emptyPage.classList.remove("hidden");
@@ -24,17 +28,15 @@ async function api() {
     const data = await response.json();
 
     const orderMap = getOrders.map((el) => {
-      return el.cardIds;
+      return el.cardData;
     });
 
-    const allOrdersData = orderMap.map((ids) => {
-      return data.data.products.filter((product) => {
-        return ids.includes(product.id);
-      });
-    });
-    allOrdersData.forEach((el, index) => {
-      buildOrderCard(el, getOrders[index]);
-    });
+    orderMap.forEach((el, index) => {
+      buildOrderCard(el, getOrders[index])
+    })
+
+
+
   } catch (error) {
     console.log(error);
   }
@@ -44,6 +46,7 @@ api();
 
 let totalProductPrice = 0;
 function buildOrderCard(val, order) {
+
   const placedDate = order.PlacedAt;
   const date = new Date(placedDate);
   const formattedDate = date.toLocaleDateString("en-US", {

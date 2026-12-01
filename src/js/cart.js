@@ -42,7 +42,10 @@ async function api() {
     totalAddCart(filterData);
     filterData.forEach((el) => {
       cardTwo(el);
+
     });
+    placeOrderLogic(filterData);
+
   } catch (error) {
     console.log(error);
   }
@@ -276,7 +279,11 @@ function totalAddCart(cartItem) {
 
 // placeOrder logic..
 
-function placeOrderLogic() {
+function placeOrderLogic(orderData) {
+
+  console.log(orderData);
+
+  console.log(cartId);
   let interValId = null;
   const placeOrder = document.querySelector(".placeOrder");
   const confirmMessage = document.querySelector(".confirmMessage");
@@ -287,7 +294,7 @@ function placeOrderLogic() {
     const orders = JSON.parse(localStorage.getItem("orders")) || [];
     let order = {
       orderId: Date.now(),
-      cardIds: [...cartId],
+      cardData: orderData,
       cardQuantity: { ...getQuantity },
       PlacedAt: new Date().toISOString("en-IN", {
         hour12: true,
@@ -312,4 +319,4 @@ function placeOrderLogic() {
   });
 }
 
-placeOrderLogic();
+

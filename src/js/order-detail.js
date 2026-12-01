@@ -59,21 +59,19 @@ async function api() {
 
 
 
-    const filterProduct = data.data.products.filter((products) => {
-      return selectOrder.cardIds.includes(products.id)
+    const orderDetails = getOrders.map((el) => {
+      return el.cardData
     })
-    const getProductPrice = data.data.products.filter((products) => {
-      return cartId.includes(products.id)
+
+    orderDetails.forEach((el, index) => {
+      totalAddCart(el, getOrders[index])
+      el.forEach((el) => {
+        placedItem(el)
+      })
     })
 
 
-    filterProduct.forEach((el) => {
-      placedItem(el)
 
-    })
-    getOrders.forEach((el) => {
-      totalAddCart(filterProduct, el)
-    })
 
 
   } catch (error) {
@@ -132,6 +130,7 @@ function totalAddCart(cartItem, order) {
   let discountGet = 0;
   const priceTotal = cartItem.reduce(
     (acc, curr) => {
+
       order.cardQuantity[curr.id] === undefined ? acc.mrpTotal += curr.mrp : acc.mrpTotal += (curr.mrp * order.cardQuantity[curr.id])
       acc.offerTotal += curr.offer_price;
       discountGet += curr.mrp - curr.offer_price;
