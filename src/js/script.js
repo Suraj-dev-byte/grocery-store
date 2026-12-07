@@ -48,7 +48,7 @@ let recentValue = [];
 let storeFiltering = [];
 let sortData = [];
 
-const isSortingActive = Array.from(sortingInput).some((el) => {
+let isSortingActive = Array.from(sortingInput).some((el) => {
   return el.checked;
 });
 
@@ -65,9 +65,11 @@ async function apiCall() {
 
     fetchData = data.data.products;
     const elements = fetchData.slice(0, 12);
+
     // filtering logic -
     filterContainer.forEach((el) => {
       el.addEventListener("change", () => {
+
         cardContainer.innerHTML = "";
 
         const values = Array.from(filterContainer)
@@ -82,13 +84,15 @@ async function apiCall() {
           );
         });
 
-        storeFiltering = filtering;
+        console.log(isSortingActive);
+        storeFiltering = filtering
         if (!isSortingActive) {
           sortData = storeFiltering;
           filtering.forEach((product) => {
             cards(product);
           });
         } else {
+
           sortingLogicfn(filtering);
         }
       });
@@ -159,6 +163,7 @@ async function apiCall() {
 apiCall();
 
 function sortingLogicfn(SortVal) {
+  console.log(sortData);
   sortData = SortVal;
   const priceAsc = [...SortVal].sort((a, b) => a.mrp - b.mrp);
   const priceDsc = [...SortVal].sort((a, b) => b.mrp - a.mrp);
@@ -168,7 +173,7 @@ function sortingLogicfn(SortVal) {
   );
 
   sortingInput.forEach((e) => {
-    console.log(e.value);
+
     if (e.checked) {
       cardContainer.innerHTML = "";
       if (e.value === "rating") {
@@ -198,7 +203,9 @@ function sortingLogicfn(SortVal) {
 sortingInput.forEach((e) => {
   e.addEventListener("click", () => {
     cardContainer.innerHTML = "";
+    isSortingActive = true
     sortingLogicfn(sortData);
+
   });
 });
 
@@ -206,6 +213,7 @@ sortingInput.forEach((e) => {
 sortingResetBtn.addEventListener("click", () => {
   cardContainer.innerHTML = "";
   sortingInput.forEach((el) => {
+    isSortingActive = false
     el.checked = false;
   });
   sortData.forEach((el) => {
