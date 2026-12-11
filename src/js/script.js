@@ -325,6 +325,7 @@ function cardTwo(valTwo) {
   image.className = "imgClassTwo";
   image.src = valTwo.images[0];
   image.alt = "Ruplestrime";
+  image.loading = "lazy"
 
   const title = document.createElement("h3");
   title.className = "title";
@@ -395,6 +396,7 @@ window.addEventListener("pageshow", () => {
   recentProductAfterReload.forEach((el) => {
     recentsCards(el);
   });
+
   // recentView = JSON.parse(localStorage.getItem('storeRecentView')) || []
 
   const wishlist = document.querySelectorAll(".wishlist");
@@ -495,6 +497,8 @@ function addTwoCart(buttons) {
   });
 }
 
+
+
 function recentsCards(dataVal) {
   const innerContainer = document.createElement("div");
   innerContainer.classList.add("innerContainer");
@@ -511,3 +515,9 @@ function recentsCards(dataVal) {
   innerContainer.append(div, p);
   recentCardContainer.append(innerContainer);
 }
+
+function sayHello(firstVal, ...othersVal) {
+  console.log(firstVal, othersVal);
+}
+
+sayHello('deon', 'suraj', 'deepak', 'harish', 'rajesh')
